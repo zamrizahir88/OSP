@@ -96,25 +96,32 @@ document.querySelectorAll('.tt[data-id] button').forEach((btn) => {
   io.observe(feed);
 })();
 
-// ---------- hero: one typed line that settles on its last phrase ----------
+// ---------- hero: one typed line that settles on its last phrase, and plays again each time it comes back into view ----------
 (() => {
   const el = document.querySelector('[data-typer]');
   if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const phrases = el.dataset.typer.split('|');
   const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
-  (async () => {
+  let run = 0; // a newer run, or leaving the view, stops the older one
+  const play = async () => {
+    run += 1;
+    const me = run;
+    const show = async (text, ms) => { if (me === run) { el.textContent = text; await wait(ms); } };
     el.classList.add('is-typing');
     el.textContent = '';
     for (const [n, phrase] of phrases.entries()) {
-      for (let i = 1; i <= phrase.length; i += 1) { el.textContent = phrase.slice(0, i); await wait(55); }
+      for (let i = 1; i <= phrase.length && me === run; i += 1) await show(phrase.slice(0, i), 55);
+      if (me !== run) return;
       if (n === phrases.length - 1) break;
       await wait(1300);
-      for (let i = phrase.length - 1; i >= 0; i -= 1) { el.textContent = phrase.slice(0, i); await wait(28); }
+      for (let i = phrase.length - 1; i >= 0 && me === run; i -= 1) await show(phrase.slice(0, i), 28);
       await wait(200);
     }
     await wait(2400);
-    el.classList.remove('is-typing');
-  })();
+    if (me === run) el.classList.remove('is-typing');
+  };
+  // watch the whole line, not the typed words, whose width keeps changing; the top margin is the sticky header
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); else run += 1; }, { rootMargin: '-72px 0px 0px' }).observe(el.closest('.typer'));
 })();
 
 // ---------- how it works: the path fills as the steps scroll by ----------
