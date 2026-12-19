@@ -96,13 +96,13 @@ document.querySelectorAll('.tt[data-id] button').forEach((btn) => {
   io.observe(feed);
 })();
 
-// ---------- hero: one typed line that settles on its last phrase, and plays again each time it comes back into view ----------
+// ---------- hero: one typed line that settles on its last phrase, and plays again whenever you scroll back up to it ----------
 (() => {
   const el = document.querySelector('[data-typer]');
   if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const phrases = el.dataset.typer.split('|');
   const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
-  let run = 0; // a newer run, or leaving the view, stops the older one
+  let run = 0; // a newer run stops the older one
   const play = async () => {
     run += 1;
     const me = run;
@@ -120,8 +120,21 @@ document.querySelectorAll('.tt[data-id] button').forEach((btn) => {
     await wait(2400);
     if (me === run) el.classList.remove('is-typing');
   };
-  // watch the whole line, not the typed words, whose width keeps changing; the top margin is the sticky header
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); else run += 1; }, { rootMargin: '-72px 0px 0px' }).observe(el.closest('.typer'));
+  play();
+
+  // replay after scrolling down a little and coming back, even if the line never left the screen
+  const line = el.closest('.typer');
+  let top = scrollY, peak = scrollY; // highest and lowest points reached since the last run
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    top = Math.min(top, y);
+    peak = Math.max(peak, y);
+    if (peak - top < 80 || peak - y < 60) return;
+    if (line.getBoundingClientRect().top < 72) return; // still behind the sticky header
+    top = y;
+    peak = y;
+    play();
+  }, { passive: true });
 })();
 
 // ---------- how it works: the path fills as the steps scroll by ----------

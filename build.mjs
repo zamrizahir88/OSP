@@ -3,6 +3,7 @@
 // Run: node build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 // Full address of the live site: link previews (WhatsApp, Facebook) need it. Change it when the domain changes.
@@ -10,6 +11,11 @@ const site = 'https://zamrizahir88.github.io/OSP/';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const layout = fs.readFileSync(path.join(root, 'src/layout.html'), 'utf8');
+// Adds a short fingerprint to our own CSS and JS addresses, so browsers fetch them again after every change.
+const stamp = (html) => html.replace(/(?:src|href)="(assets\/(?:css|js)\/[^"?]+)"/g, (tag, file) => {
+  const text = fs.readFileSync(path.join(root, file), 'utf8').replaceAll('\r\n', '\n');
+  return tag.replace(file, `${file}?v=${createHash('sha1').update(text).digest('hex').slice(0, 8)}`);
+});
 const pagesDir = path.join(root, 'src/pages');
 const cta = fs.readFileSync(path.join(root, 'src/cta.html'), 'utf8');
 
@@ -38,6 +44,6 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) 
 
   if (meta.nav) html = html.replaceAll(`data-nav="${meta.nav}"`, `data-nav="${meta.nav}" aria-current="page"`);
 
-  fs.writeFileSync(path.join(root, file), html);
+  fs.writeFileSync(path.join(root, file), stamp(html));
   console.log('built', file);
 }
