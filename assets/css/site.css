@@ -73,6 +73,19 @@ strong, b { font-weight: 600; color: var(--ink); }
 .bg-deep h2, .bg-deep h3, .bg-deep strong { color: #fff; }
 .cover { width: 100%; height: 100%; object-fit: cover; }
 
+/* Focus points: most photos are tall phone shots shown in wider frames. Each one says which part must stay in view
+   (0% keeps the top, 100% keeps the bottom), so faces are never cut. Add a line here for every new photo of a person. */
+img[src$="/massage.jpg"], img[src$="/zhafri.jpg"] { object-position: 50% 0; }
+img[src$="/gym.jpg"] { object-position: 50% 24%; }
+img[src$="/rehab-walk.jpg"] { object-position: 50% 42%; }
+img[src$="/stretch.jpg"] { object-position: 50% 62%; }
+img[src$="/ift-back.jpg"] { object-position: 50% 30%; }
+img[src$="/ift-machine.jpg"] { object-position: 50% 40%; }
+img[src$="/reception.jpg"] { object-position: 50% 72%; }
+img[src$="/street.jpg"] { object-position: 50% 18%; }
+img[src$="/tip-sakit-lutut.jpg"] { object-position: 50% 24%; }
+img[src$="/promo-bekam-perut.jpg"] { object-position: 50% 19.5%; }
+
 /* field classes used by the inner pages */
 .f-bone, .f-ink { background: #fff; }
 .f-mist, .f-teal { background: var(--teal-50); }
@@ -208,7 +221,7 @@ a.quick-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); 
 
 .service { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-sm); transition: transform 0.25s var(--ease), box-shadow 0.25s ease; }
 .service:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-.service figure { aspect-ratio: 16 / 10; overflow: hidden; }
+.service figure { aspect-ratio: 1; overflow: hidden; }
 .service figure img { transition: transform 0.6s var(--ease); }
 .service:hover figure img { transform: scale(1.05); }
 .service-body { display: flex; flex-direction: column; gap: 0.75rem; padding: 0 1.4rem 1.5rem; flex: 1; }
@@ -554,7 +567,7 @@ blockquote.entry .lead { font-size: 1.0625rem; font-style: italic; }
 /* articles */
 .articles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .article { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-sm); }
-.article figure { aspect-ratio: 16 / 10; overflow: hidden; }
+.article figure { aspect-ratio: 4 / 3; overflow: hidden; }
 .article > div { padding: 1.3rem 1.4rem 1.5rem; }
 .article h3 { font-size: 1.125rem; }
 .article .meta { display: inline-flex; margin-bottom: 0.6rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--teal-50); color: var(--teal-600); font-size: 0.8125rem; font-weight: 600; }
