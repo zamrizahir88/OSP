@@ -2,14 +2,15 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="container">
     <div>
-      <span class="chip" data-rise><svg class="i"><use href="#i-shield"/></svg>Registered physiotherapy centre in Changlun</span>
-      <h1 id="hero-title" data-rise style="--i:1">From pain to <span class="accent">performance</span></h1>
-      <p class="lead" data-rise style="--i:2">Physiotherapy, sports rehab and recovery therapy for the whole family. A certified physiotherapist assesses you first, then builds a plan that gets you moving again.</p>
-      <div class="btn-row" data-rise style="--i:3">
+      <span class="chip"><svg class="i"><use href="#i-shield"/></svg>Registered physiotherapy centre in Changlun</span>
+      <h1 id="hero-title">From pain to <span class="accent">performance</span></h1>
+      <p class="typer"><span class="sr-only">Sakit lutut? Sakit pinggang? Sports injury? We find the cause first.</span><span aria-hidden="true" data-typer="Sakit lutut?|Sakit pinggang?|Sports injury?|We find the cause first.">We find the cause first.</span></p>
+      <p class="lead">Physiotherapy, sports rehab and recovery therapy for the whole family. A certified physiotherapist assesses you first, then builds a plan that gets you moving again.</p>
+      <div class="btn-row">
         <a class="button button-wa" href="https://wa.me/60124077401?text=Hi%20OSP%2C%20I%27d%20like%20to%20book%20an%20assessment." target="_blank" rel="noopener"><svg class="i i-fill"><use href="#i-wa"/></svg>Book on WhatsApp</a>
         <a class="button button-outline" href="#where">Where does it hurt?</a>
       </div>
-      <ul class="trust" data-rise style="--i:4">
+      <ul class="trust">
         <li><span class="icon-box"><svg class="i i-fill"><use href="#i-star"/></svg></span><div><b>96% recommend</b><span>on Facebook</span></div></li>
         <li><span class="icon-box"><svg class="i"><use href="#i-heart"/></svg></span><div><b>Since 2015</b><span>in Changlun</span></div></li>
         <li><span class="icon-box"><svg class="i"><use href="#i-users"/></svg></span><div><b>6,400+</b><span>followers</span></div></li>
@@ -110,11 +111,11 @@
       </div>
       <a class="button button-outline" href="first-visit.html">Your first visit</a>
     </div>
-    <ol class="grid-4">
-      <li class="step"><div class="step-photo"><img class="cover" src="assets/img/reception.jpg" width="720" height="820" alt="" loading="lazy"></div><div class="step-body"><span class="step-num">1</span><h3>Assess</h3><p>We listen, test how you move and find what is really causing the pain.</p></div></li>
-      <li class="step"><div class="step-photo"><img class="cover" src="assets/img/ift-back.jpg" width="1072" height="1250" alt="" loading="lazy"></div><div class="step-body"><span class="step-num">2</span><h3>Treat</h3><p>Hands-on therapy, IFT, shockwave or cupping to bring the pain down.</p></div></li>
-      <li class="step"><div class="step-photo"><img class="cover" src="assets/img/gym.jpg" width="370" height="658" alt="" loading="lazy"></div><div class="step-body"><span class="step-num">3</span><h3>Rebuild</h3><p>Exercises in our gym and a home plan, so the problem does not come back.</p></div></li>
-      <li class="step"><div class="step-photo"><img class="cover" src="assets/img/zhafri.jpg" width="720" height="714" alt="" loading="lazy"></div><div class="step-body"><span class="step-num">4</span><h3>Perform</h3><p>Back to work, to sport and to daily life, stronger than before.</p></div></li>
+    <ol class="path" data-path>
+      <li><span class="path-icon"><svg class="i"><use href="#i-clipboard"/></svg></span><div><span class="path-num">Step 1</span><h3>Assess</h3><p>We listen, test how you move and find what is really causing the pain.</p></div></li>
+      <li><span class="path-icon"><svg class="i"><use href="#i-bolt"/></svg></span><div><span class="path-num">Step 2</span><h3>Treat</h3><p>Hands-on therapy, IFT, shockwave or cupping to bring the pain down.</p></div></li>
+      <li><span class="path-icon"><svg class="i"><use href="#i-dumbbell"/></svg></span><div><span class="path-num">Step 3</span><h3>Rebuild</h3><p>Exercises in our gym and a home plan, so the problem does not come back.</p></div></li>
+      <li><span class="path-icon"><svg class="i"><use href="#i-run"/></svg></span><div><span class="path-num">Step 4</span><h3>Perform</h3><p>Back to work, to sport and to daily life, stronger than before.</p></div></li>
     </ol>
   </div>
 </section>
@@ -125,54 +126,68 @@
       <div>
         <span class="chip">Interactive guide</span>
         <h2 id="where-title">Where does it hurt?</h2>
-        <p>Choose an area to see the common causes, how we treat them and how long it usually takes.</p>
+        <p>Choose an area to look under the skin, see the common causes and learn how long treatment usually takes.</p>
       </div>
     </div>
     <div class="mapper">
       <div class="mapper-list">
-        <ul>
-          <li><button type="button" data-area="knee" aria-pressed="true">Knee</button></li>
-          <li><button type="button" data-area="back" aria-pressed="false">Back</button></li>
-          <li><button type="button" data-area="neck" aria-pressed="false">Neck &amp; shoulder</button></li>
-          <li><button type="button" data-area="head" aria-pressed="false">Stroke &amp; nerves</button></li>
+        <h3 class="bm-label">Pain area</h3>
+        <ul class="bm-areas">
+          <li><button type="button" data-area="neck" aria-pressed="false">Neck</button></li>
+          <li><button type="button" data-area="shoulder" aria-pressed="false">Shoulder</button></li>
+          <li><button type="button" data-area="elbow" aria-pressed="false">Elbow</button></li>
+          <li><button type="button" data-area="wrist" aria-pressed="false">Wrist &amp; hand</button></li>
+          <li><button type="button" data-area="upperback" aria-pressed="false">Upper back</button></li>
+          <li><button type="button" data-area="lowerback" aria-pressed="false">Lower back</button></li>
+          <li><button type="button" data-area="hip" aria-pressed="false">Hip</button></li>
+          <li><button type="button" data-area="knee" aria-pressed="false">Knee</button></li>
+          <li><button type="button" data-area="calf" aria-pressed="false">Calf</button></li>
           <li><button type="button" data-area="foot" aria-pressed="false">Ankle &amp; foot</button></li>
+        </ul>
+        <h3 class="bm-label">Something else</h3>
+        <ul class="bm-others">
           <li><button type="button" data-area="sport" aria-pressed="false">Sports injury</button></li>
+          <li><button type="button" data-area="stroke" aria-pressed="false">Stroke &amp; nerves</button></li>
+          <li><button type="button" data-area="surgery" aria-pressed="false">After surgery</button></li>
         </ul>
       </div>
-      <div class="mapper-stage">
-        <div class="disc" data-tone="teal">
-          <svg class="body-svg" viewBox="0 0 200 400" role="img" aria-label="A figure with its arms raised, as in the OSP logo. The selected area is marked.">
-            <g class="figure">
-              <circle cx="100" cy="60" r="19"/>
-              <rect x="91" y="74" width="18" height="18" rx="6"/>
-              <path d="M64 96c10-8 62-8 72 0l-6 104c-10 8-50 8-60 0Z"/>
-              <path d="M68 100 44 18" stroke-width="16" stroke-linecap="round" stroke="#29708a"/>
-              <path d="m132 100 24-82" stroke-width="16" stroke-linecap="round" stroke="#29708a"/>
-              <path d="m82 196-4 104 2 82" stroke-width="22" stroke-linecap="round" fill="none" stroke="#29708a"/>
-              <path d="m118 196 4 104-2 82" stroke-width="22" stroke-linecap="round" fill="none" stroke="#29708a"/>
-            </g>
-            <circle class="zone" data-zone="head" cx="100" cy="60" r="17"/><circle class="pulse" cx="100" cy="60" r="17"/>
-            <ellipse class="zone" data-zone="neck" cx="100" cy="94" rx="34" ry="11"/><ellipse class="pulse" cx="100" cy="94" rx="34" ry="11"/>
-            <ellipse class="zone" data-zone="back" cx="100" cy="176" rx="27" ry="16"/><ellipse class="pulse" cx="100" cy="176" rx="27" ry="16"/>
-            <ellipse class="zone" data-zone="sport" cx="80" cy="246" rx="11" ry="22"/><ellipse class="pulse" cx="80" cy="246" rx="11" ry="22"/>
-            <ellipse class="zone" data-zone="sport" cx="120" cy="246" rx="11" ry="22"/><ellipse class="pulse" cx="120" cy="246" rx="11" ry="22"/>
-            <circle class="zone on" data-zone="knee" cx="78" cy="300" r="12"/><circle class="pulse on" cx="78" cy="300" r="12"/>
-            <circle class="zone on" data-zone="knee" cx="122" cy="300" r="12"/><circle class="pulse on" cx="122" cy="300" r="12"/>
-            <ellipse class="zone" data-zone="foot" cx="80" cy="380" rx="12" ry="10"/><ellipse class="pulse" cx="80" cy="380" rx="12" ry="10"/>
-            <ellipse class="zone" data-zone="foot" cx="120" cy="380" rx="12" ry="10"/><ellipse class="pulse" cx="120" cy="380" rx="12" ry="10"/>
-          </svg>
+      <div class="bm-stage">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="bm-hot" color-interpolation-filters="sRGB"><feColorMatrix values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".35 .72 .93 1 1"/><feFuncG type="table" tableValues=".06 .16 .34 .52 .86"/><feFuncB type="table" tableValues=".04 .1 .24 .4 .78"/></feComponentTransfer></filter></svg>
+        <div class="bm-figure" aria-hidden="true">
+          <img class="bm-layer bm-cut" src="assets/img/anatomy/muscle-front.webp" width="1200" height="2200" alt="" loading="lazy">
+          <img class="bm-layer bm-bones" width="1200" height="2200" alt="">
+          <i class="bm-glow" hidden></i><i class="bm-glow" hidden></i>
+          <div class="bm-layer bm-lens" hidden><img width="1200" height="2200" alt=""></div>
+          <div class="bm-layer bm-lens" hidden><img width="1200" height="2200" alt=""></div>
+          <div class="bm-layer bm-lens is-hot" hidden><img width="1200" height="2200" alt=""></div>
+          <div class="bm-layer bm-lens is-hot" hidden><img width="1200" height="2200" alt=""></div>
+          <img class="bm-layer bm-full" src="assets/img/anatomy/muscle-front.webp" width="1200" height="2200" alt="" loading="lazy">
         </div>
+        <div class="bm-spots" aria-hidden="true"></div>
+        <div class="bm-tags" aria-hidden="true"></div>
+        <div class="bm-views" role="group" aria-label="Side of the body">
+          <button type="button" data-view="front" aria-pressed="true">Front</button>
+          <button type="button" data-view="back" aria-pressed="false">Back</button>
+        </div>
+        <button class="bm-whole" type="button" data-bm-reset>Show whole body</button>
       </div>
-      <div class="mapper-fact" aria-live="polite">
-        <div class="mapper-swap">
-          <h3>Knee pain</h3>
-          <p class="f-text">Pain at the front of the knee, stiffness after sitting, or a knee that gives way on the stairs.</p>
-          <ul><li>Osteoarthritis</li><li>ACL and meniscus injury</li><li>Patellar tendon pain</li><li>After knee surgery</li></ul>
-          <p class="sessions">Usually 4 to 8 sessions, with exercises for home.</p>
-          <a class="button button-wa" href="https://wa.me/60124077401?text=Hi%20OSP%2C%20I%20have%20knee%20pain.%20Can%20I%20book%20an%20assessment%3F" target="_blank" rel="noopener">Ask about knee pain</a>
+      <div class="bm-panel" aria-live="polite">
+        <button class="bm-close" type="button" data-bm-reset aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+        <div class="bm-start">
+          <h3>Tap the sore spot</h3>
+          <p>You will see what is underneath, the common causes and how long treatment usually takes.</p>
+          <ol>
+            <li><b>Choose the area</b>Use a dot on the body or the list.</li>
+            <li><b>Tell us how it feels</b>Which side, and is it sharp, stiff or numb?</li>
+            <li><b>Send it on WhatsApp</b>We write the message for you. You can edit it first.</li>
+          </ol>
+          <p>Not sure where it comes from? That is normal. Leg pain can start in the back, so we always assess first.</p>
+          <a class="button button-wa" href="https://wa.me/60124077401?text=Hi%20OSP%2C%20I%20have%20pain%20and%20I%27m%20not%20sure%20where%20it%20comes%20from.%20Can%20I%20book%20an%20assessment%3F" target="_blank" rel="noopener"><svg class="i i-fill"><use href="#i-wa"/></svg>Ask us on WhatsApp</a>
         </div>
+        <div class="bm-answer"></div>
       </div>
     </div>
+    <p class="bm-foot">General information only. It does not replace an assessment or a diagnosis. <span class="sample">Conditions and session counts to be checked by Hajar</span></p>
   </div>
 </section>
 
@@ -188,7 +203,7 @@
       <p class="lead" style="margin-top:1rem">OSP is a family business in Taman Sena, a short drive from UUM. We built it so people in Changlun get proper care close to home.</p>
       <div class="person-row">
         <div class="person"><span class="avatar-sm">HD</span><div><h3>Hajar D'zohir</h3><p class="role">Physiotherapist &amp; co-founder</p><p>Leads the clinical team, assesses new patients and plans each programme.</p></div></div>
-        <div class="person"><span class="avatar-sm"><img src="assets/img/zhafri.jpg" alt="" width="720" height="714" loading="lazy"></span><div><h3>Zhafri Zakaria</h3><p class="role">Director &amp; co-founder</p><p>Runs the centre and OSP's work with schools and sports teams across Kedah.</p></div></div>
+        <div class="person"><span class="avatar-sm">ZZ</span><div><h3>Zhafri Zakaria</h3><p class="role">Director &amp; co-founder</p><p>Runs the centre and OSP's work with schools and sports teams across Kedah.</p></div></div>
       </div>
       <div class="btn-row" style="margin-top:1.75rem"><a class="button" href="founders.html">Read their story</a><a class="button button-outline" href="team.html">Meet the team</a></div>
     </div>
@@ -212,13 +227,23 @@
         <h2 id="tt-title">See us at work</h2>
         <p>Real sessions from the centre. Tap a video to play it here.</p>
       </div>
-      <a class="button button-outline" href="https://www.tiktok.com/@onestopphysio2" target="_blank" rel="noopener">Follow @onestopphysio2</a>
     </div>
     <div class="video-row">
       <div class="tt" data-id="7629173200726789397"><img src="assets/img/tt/7629173200726789397.jpg" width="720" height="1272" alt="" loading="lazy"><button type="button"><span class="play"><svg viewBox="0 0 12 14"><path fill="currentColor" d="M0 0l12 7-12 7z"/></svg></span><span class="cap">Stroke rehab is a journey, not a race</span></button></div>
       <div class="tt" data-id="7694155510760787252"><img src="assets/img/tt/7694155510760787252.jpg" width="1072" height="1920" alt="" loading="lazy"><button type="button"><span class="play"><svg viewBox="0 0 12 14"><path fill="currentColor" d="M0 0l12 7-12 7z"/></svg></span><span class="cap">The conditions we treat</span></button></div>
-      <div class="tt" data-id="7696791190225653013"><img src="assets/img/tt/7696791190225653013.jpg" width="1080" height="1620" alt="" loading="lazy"><button type="button"><span class="play"><svg viewBox="0 0 12 14"><path fill="currentColor" d="M0 0l12 7-12 7z"/></svg></span><span class="cap">Sport massage or physiotherapy?</span></button></div>
+      <div class="tt" data-id="7696791190225653013"><img src="assets/img/tt/7696791190225653013-crop.jpg" width="619" height="1100" alt="" loading="lazy"><button type="button"><span class="play"><svg viewBox="0 0 12 14"><path fill="currentColor" d="M0 0l12 7-12 7z"/></svg></span><span class="cap">Sport massage or physiotherapy?</span></button></div>
       <div class="tt" data-id="7697440908299586836"><img src="assets/img/tt/7697440908299586836.jpg" width="464" height="832" alt="" loading="lazy"><button type="button"><span class="play"><svg viewBox="0 0 12 14"><path fill="currentColor" d="M0 0l12 7-12 7z"/></svg></span><span class="cap">How IFT eases tight muscles</span></button></div>
+    </div>
+    <div class="tt-latest">
+      <div class="tt-latest-text">
+        <span class="icon-box"><svg class="i i-fill"><use href="#i-tiktok"/></svg></span>
+        <h3>Latest from our TikTok</h3>
+        <p>New videos appear here as soon as we post them.</p>
+        <a class="button button-outline" href="https://www.tiktok.com/@onestopphysio2" target="_blank" rel="noopener">Follow @onestopphysio2</a>
+      </div>
+      <div class="tt-feed" data-tt-feed>
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@onestopphysio2" data-unique-id="onestopphysio2" data-embed-type="creator"><section><a class="button" href="https://www.tiktok.com/@onestopphysio2?refer=creator_embed" target="_blank" rel="noopener"><svg class="i i-fill"><use href="#i-tiktok"/></svg>Watch on TikTok</a></section></blockquote>
+      </div>
     </div>
   </div>
 </section>
@@ -265,3 +290,5 @@
     </div>
   </div>
 </section>
+
+<script src="assets/js/bodymap.js" defer></script>

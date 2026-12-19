@@ -5,6 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// Full address of the live site: link previews (WhatsApp, Facebook) need it. Change it when the domain changes.
+const site = 'https://zamrizahir88.github.io/OSP/';
+
 const root = path.dirname(fileURLToPath(import.meta.url));
 const layout = fs.readFileSync(path.join(root, 'src/layout.html'), 'utf8');
 const pagesDir = path.join(root, 'src/pages');
@@ -20,6 +23,7 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) 
   let html = layout
     .replaceAll('{{title}}', meta.title)
     .replaceAll('{{desc}}', meta.desc)
+    .replaceAll('{{site}}', site)
     .replaceAll('{{file}}', file === 'index.html' ? '' : file)
     .replace('{{content}}', body);
 

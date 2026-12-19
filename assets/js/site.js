@@ -68,49 +68,6 @@ const wa = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
   rows.forEach((tr) => tr.classList.toggle('today', Number(tr.dataset.day) === day));
 })();
 
-// ---------- body map ("Where does it hurt?") ----------
-(() => {
-  const root = document.querySelector('[data-mapper]');
-  if (!root) return;
-  const data = {
-    knee: { tone: 'teal', title: 'Knee pain', text: 'Pain at the front of the knee, stiffness after sitting, or a knee that gives way on the stairs.', list: ['Osteoarthritis', 'ACL and meniscus injury', 'Patellar tendon pain', 'After knee surgery'], sessions: 'Usually 4 to 8 sessions, with exercises for home.' },
-    back: { tone: 'deep', title: 'Back pain and sciatica', text: 'Low back pain, pain that runs down the leg, or a back that locks after lifting.', list: ['Slip disc', 'Sciatica', 'Muscle spasm', 'Posture strain from desk work'], sessions: 'Usually 4 to 10 sessions: IFT, manual therapy, then strength.' },
-    neck: { tone: 'ink', title: 'Neck and shoulder', text: 'A stiff neck, a shoulder that will not lift past your head, or pain at night.', list: ['Frozen shoulder', 'Neck strain', 'Rotator cuff injury', 'Tension headaches'], sessions: 'Frozen shoulder takes longer: often 8 to 12 sessions.' },
-    head: { tone: 'deep', title: 'Stroke and nerve conditions', text: 'Weakness on one side, trouble walking, or a face that has dropped on one side.', list: ['Stroke rehabilitation', "Bell's palsy", "Parkinson's disease", 'Balance and walking problems'], sessions: 'A longer programme, at the centre or at home.' },
-    foot: { tone: 'teal', title: 'Ankle and foot', text: 'Heel pain on the first steps of the morning, or an ankle that keeps rolling.', list: ['Plantar fasciitis', 'Ankle sprain', 'Achilles tendon pain', 'Shockwave therapy'], sessions: 'Shockwave often helps within 3 to 5 sessions.' },
-    sport: { tone: 'ink', title: 'Sports injury', text: 'Hamstring pulls, groin strains and the knocks of a season on the field or court.', list: ['Muscle strain and tear', 'Ligament sprain', 'Return-to-play testing', 'Sports massage'], sessions: 'A plan built around your next match.' },
-  };
-  const buttons = root.querySelectorAll('[data-area]');
-  const zones = root.querySelectorAll('[data-zone]');
-  const disc = root.querySelector('.disc');
-  const fact = root.querySelector('.mapper-swap');
-  const select = (key) => {
-    const d = data[key];
-    if (!d) return;
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.area === key)));
-    zones.forEach((z) => {
-      const on = z.dataset.zone.split(' ').includes(key);
-      z.classList.toggle('on', on);
-      const pulse = z.nextElementSibling;
-      if (pulse && pulse.classList.contains('pulse')) pulse.classList.toggle('on', on);
-    });
-    disc.dataset.tone = d.tone;
-    fact.classList.add('is-swapping');
-    setTimeout(() => {
-      fact.querySelector('h3').textContent = d.title;
-      fact.querySelector('.f-text').textContent = d.text;
-      fact.querySelector('ul').innerHTML = d.list.map((x) => `<li>${x}</li>`).join('');
-      fact.querySelector('.sessions').textContent = d.sessions;
-      const a = fact.querySelector('a.button');
-      a.href = wa(`Hi OSP, I have ${d.title.toLowerCase()}. Can I book an assessment?`);
-      a.textContent = `Ask about ${d.title.toLowerCase()}`;
-      fact.classList.remove('is-swapping');
-    }, 180);
-  };
-  buttons.forEach((b) => b.addEventListener('click', () => select(b.dataset.area)));
-  zones.forEach((z) => z.addEventListener('click', () => select(z.dataset.zone.split(' ')[0])));
-})();
-
 // ---------- TikTok: load the player only when asked ----------
 document.querySelectorAll('.tt[data-id] button').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -123,6 +80,61 @@ document.querySelectorAll('.tt[data-id] button').forEach((btn) => {
     box.replaceChildren(frame);
   });
 });
+
+// ---------- TikTok: the live feed, loaded shortly before it is reached ----------
+(() => {
+  const feed = document.querySelector('[data-tt-feed]');
+  if (!feed) return;
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    const s = document.createElement('script');
+    s.src = 'https://www.tiktok.com/embed.js';
+    s.async = true;
+    document.body.append(s); // if it is blocked, the "Watch on TikTok" button stays
+  }, { rootMargin: '500px' });
+  io.observe(feed);
+})();
+
+// ---------- hero: one typed line that settles on its last phrase ----------
+(() => {
+  const el = document.querySelector('[data-typer]');
+  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const phrases = el.dataset.typer.split('|');
+  const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
+  (async () => {
+    el.classList.add('is-typing');
+    el.textContent = '';
+    for (const [n, phrase] of phrases.entries()) {
+      for (let i = 1; i <= phrase.length; i += 1) { el.textContent = phrase.slice(0, i); await wait(55); }
+      if (n === phrases.length - 1) break;
+      await wait(1300);
+      for (let i = phrase.length - 1; i >= 0; i -= 1) { el.textContent = phrase.slice(0, i); await wait(28); }
+      await wait(200);
+    }
+    await wait(2400);
+    el.classList.remove('is-typing');
+  })();
+})();
+
+// ---------- how it works: the path fills as the steps scroll by ----------
+(() => {
+  const path = document.querySelector('[data-path]');
+  if (!path || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const steps = [...path.children];
+  const update = () => {
+    const r = path.getBoundingClientRect();
+    const stacked = steps[1].offsetTop > steps[0].offsetTop;
+    const from = innerHeight * 0.85, travel = stacked ? r.height : innerHeight * 0.45;
+    const p = Math.min(1, Math.max(0, (from - r.top) / travel));
+    path.style.setProperty('--p', p);
+    steps.forEach((li, i) => li.classList.toggle('is-on', p >= i / (steps.length - 1) - 0.02));
+  };
+  path.classList.add('is-live');
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
 
 // ---------- forms that open WhatsApp with the details filled in ----------
 document.querySelectorAll('form[data-wa]').forEach((form) => {

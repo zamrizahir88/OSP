@@ -46,5 +46,47 @@
    "Share-alike: an altered version (recoloured, combined with other pictures) must be shared under the same licence."
   ],
   "saved": "2026-10-18T14:24:24.290Z"
+ },
+ {
+  "file": "assets/img/anatomy/muscle-front.webp, muscle-back.webp",
+  "media": "image",
+  "title": "Muscles front and back",
+  "creator": "OpenStax, Tomáš Kebert, umimeto.org",
+  "license": "CC BY-SA 4.0",
+  "licenseCode": "by-sa",
+  "creditRequired": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Muscles_front_and_back.svg",
+  "via": "Wikimedia Commons",
+  "notes": [
+   "Recoloured and split. Share-alike: these versions stay under CC BY-SA 4.0."
+  ]
+ },
+ {
+  "file": "assets/img/anatomy/bone-front.webp",
+  "media": "image",
+  "title": "Human skeleton front - no labels",
+  "creator": "Mariana Ruiz Villarreal (LadyofHats), Mikael Häggström",
+  "license": "Public domain",
+  "licenseCode": "pd",
+  "creditRequired": false,
+  "page": "https://commons.wikimedia.org/wiki/File:Human_skeleton_front_-_no_labels.svg",
+  "via": "Wikimedia Commons",
+  "notes": [
+   "Recoloured."
+  ]
+ },
+ {
+  "file": "assets/img/anatomy/bone-back.webp",
+  "media": "image",
+  "title": "Human skeleton back en",
+  "creator": "Mariana Ruiz Villarreal (LadyofHats)",
+  "license": "Public domain",
+  "licenseCode": "pd",
+  "creditRequired": false,
+  "page": "https://commons.wikimedia.org/wiki/File:Human_skeleton_back_en.svg",
+  "via": "Wikimedia Commons",
+  "notes": [
+   "Recoloured, labels removed."
+  ]
  }
 ]
